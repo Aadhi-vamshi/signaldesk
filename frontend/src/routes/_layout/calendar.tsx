@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query"
+﻿import { useQuery } from "@tanstack/react-query"
 import { createFileRoute, Link } from "@tanstack/react-router"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { useMemo, useState } from "react"
@@ -18,7 +18,7 @@ export const Route = createFileRoute("/_layout/calendar")({
   head: () => ({
     meta: [
       {
-        title: "Calendar - Easy Tracker",
+        title: "Calendar - SignalDesk",
       },
     ],
   }),

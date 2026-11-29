@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from fastapi import HTTPException
 from sqlmodel import Session, select
 
-from app.models import Issue, IssueShare, User
+from app.models import Incident, Issue, IssueShare, User
 
 
 @dataclass
@@ -33,9 +33,7 @@ def get_issue_or_404(session: Session, issue_id: uuid.UUID) -> Issue:
     return issue
 
 
-def get_issue_access(
-    session: Session, issue_id: uuid.UUID, user: User
-) -> IssueAccess:
+def get_issue_access(session: Session, issue_id: uuid.UUID, user: User) -> IssueAccess:
     """Load an issue and resolve the current user's access to it.
 
     Raises 404 if the issue doesn't exist, and 403 if the user has no
@@ -61,4 +59,50 @@ def get_issue_access(
         is_owner=False,
         can_edit_status=share.can_edit_status,
         can_edit_assignee=share.can_edit_assignee,
+    )
+
+
+@dataclass
+class IncidentAccess:
+    """Resolved access rights of a user on a given incident.
+
+    Incidents are organisational records: every authenticated user may read
+    them and add comments. Editing the core details (title, description,
+    severity, affected services) and deleting are reserved for the reporter
+    (or a superuser); the assigned engineer may additionally update the
+    workflow fields (status, notes, assignment).
+    """
+
+    incident: Incident
+    is_owner: bool
+    can_edit: bool
+    can_update_status: bool
+    can_delete: bool
+
+
+def get_incident_or_404(session: Session, incident_id: uuid.UUID) -> Incident:
+    incident = session.get(Incident, incident_id)
+    if not incident:
+        raise HTTPException(status_code=404, detail="Incident not found")
+    return incident
+
+
+def get_incident_access(
+    session: Session, incident_id: uuid.UUID, user: User
+) -> IncidentAccess:
+    """Load an incident and resolve the current user's access to it.
+
+    Raises 404 if the incident doesn't exist.
+    """
+    incident = get_incident_or_404(session, incident_id)
+
+    is_owner = user.is_superuser or incident.reporter_id == user.id
+    is_assignee = incident.assignee_id is not None and incident.assignee_id == user.id
+
+    return IncidentAccess(
+        incident=incident,
+        is_owner=is_owner,
+        can_edit=is_owner,
+        can_update_status=is_owner or is_assignee,
+        can_delete=is_owner,
     )

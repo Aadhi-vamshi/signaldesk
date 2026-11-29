@@ -14,6 +14,9 @@ from app.api.deps import (
 from app.core.config import settings
 from app.core.security import get_password_hash, verify_password
 from app.models import (
+    Incident,
+    IncidentActivity,
+    IncidentComment,
     Issue,
     Message,
     UpdatePassword,
@@ -28,6 +31,15 @@ from app.models import (
 from app.utils import generate_new_account_email, send_email
 
 router = APIRouter(prefix="/users", tags=["users"])
+
+def _ensure_user_has_no_incident_history(session: SessionDep, user_id: uuid.UUID) -> None:
+    if session.exec(select(Incident.id).where(Incident.reporter_id == user_id).limit(1)).first():
+        raise HTTPException(status_code=409, detail="Cannot delete user: they reported incidents. Preserve incident history.")
+    if session.exec(select(IncidentComment.id).where(IncidentComment.author_id == user_id).limit(1)).first():
+        raise HTTPException(status_code=409, detail="Cannot delete user: they authored incident comments. Preserve incident history.")
+    if session.exec(select(IncidentActivity.id).where(IncidentActivity.actor_id == user_id).limit(1)).first():
+        raise HTTPException(status_code=409, detail="Cannot delete user: they generated incident activity. Preserve incident history.")
+
 
 
 @router.get(
@@ -139,6 +151,7 @@ def delete_user_me(session: SessionDep, current_user: CurrentUser) -> Any:
         raise HTTPException(
             status_code=403, detail="Super users are not allowed to delete themselves"
         )
+    _ensure_user_has_no_incident_history(session, current_user.id)
     session.delete(current_user)
     session.commit()
     return Message(message="User deleted successfully")
@@ -162,7 +175,10 @@ def register_user(session: SessionDep, user_in: UserRegister) -> Any:
 
 @router.get("/lookup", response_model=UserPublic)
 def lookup_user_by_email(
-    session: SessionDep, current_user: CurrentUser, email: EmailStr
+    # current_user is the authentication dependency for this endpoint.
+    session: SessionDep,
+    current_user: CurrentUser,  # noqa: ARG001
+    email: EmailStr,
 ) -> Any:
     """
     Look up a user by email. Available to any authenticated user so an
@@ -240,6 +256,7 @@ def delete_user(
         raise HTTPException(
             status_code=403, detail="Super users are not allowed to delete themselves"
         )
+    _ensure_user_has_no_incident_history(session, user_id)
     statement = delete(Issue).where(col(Issue.owner_id) == user_id)
     session.exec(statement)
     session.delete(user)

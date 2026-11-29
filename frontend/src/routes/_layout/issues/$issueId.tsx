@@ -1,4 +1,4 @@
-import { useMutation, useQueryClient, useSuspenseQuery } from "@tanstack/react-query"
+﻿import { useMutation, useQueryClient, useSuspenseQuery } from "@tanstack/react-query"
 import { createFileRoute, Link } from "@tanstack/react-router"
 import { ArrowLeft, Pencil } from "lucide-react"
 import { Suspense, useState } from "react"
@@ -34,7 +34,7 @@ export const Route = createFileRoute("/_layout/issues/$issueId")({
   head: () => ({
     meta: [
       {
-        title: "Issue - Easy Tracker",
+        title: "Issue - SignalDesk",
       },
     ],
   }),

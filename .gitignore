@@ -7,3 +7,11 @@ node_modules/
 /playwright/.cache/
 
 .env
+
+# Local backups and test configuration
+*.bak
+signaldesk-test-config.txt
+add-incident.ps1
+frontend/add-incident-details.ps1
+frontend/update-incident-details.ps1
+SIGNALDESK_PROGRESS.md

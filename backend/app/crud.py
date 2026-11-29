@@ -4,7 +4,16 @@ from typing import Any
 from sqlmodel import Session, select
 
 from app.core.security import get_password_hash, verify_password
-from app.models import Issue, IssueCreate, User, UserCreate, UserUpdate
+from app.models import (
+    Incident,
+    IncidentActivity,
+    IncidentCreate,
+    Issue,
+    IssueCreate,
+    User,
+    UserCreate,
+    UserUpdate,
+)
 
 
 def create_user(*, session: Session, user_create: UserCreate) -> User:
@@ -68,3 +77,24 @@ def create_issue(
     session.commit()
     session.refresh(db_issue)
     return db_issue
+
+
+def create_incident(
+    *, session: Session, incident_in: IncidentCreate, reporter_id: uuid.UUID
+) -> Incident:
+    db_incident = Incident.model_validate(
+        incident_in, update={"reporter_id": reporter_id}
+    )
+    session.add(db_incident)
+    session.flush()  # assign the incident id before recording history
+    session.add(
+        IncidentActivity(
+            incident_id=db_incident.id,
+            actor_id=reporter_id,
+            action="created",
+            detail="Incident created",
+        )
+    )
+    session.commit()
+    session.refresh(db_incident)
+    return db_incident

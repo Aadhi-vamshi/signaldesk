@@ -147,6 +147,642 @@ export const HTTPValidationErrorSchema = {
     title: 'HTTPValidationError'
 } as const;
 
+export const IncidentActivitiesPublicSchema = {
+    properties: {
+        data: {
+            items: {
+                '$ref': '#/components/schemas/IncidentActivityPublic'
+            },
+            type: 'array',
+            title: 'Data'
+        },
+        count: {
+            type: 'integer',
+            title: 'Count'
+        }
+    },
+    type: 'object',
+    required: ['data', 'count'],
+    title: 'IncidentActivitiesPublic'
+} as const;
+
+export const IncidentActivityPublicSchema = {
+    properties: {
+        id: {
+            type: 'string',
+            format: 'uuid',
+            title: 'Id'
+        },
+        incident_id: {
+            type: 'string',
+            format: 'uuid',
+            title: 'Incident Id'
+        },
+        actor_id: {
+            type: 'string',
+            format: 'uuid',
+            title: 'Actor Id'
+        },
+        actor_email: {
+            type: 'string',
+            title: 'Actor Email'
+        },
+        action: {
+            type: 'string',
+            title: 'Action'
+        },
+        detail: {
+            anyOf: [
+                {
+                    type: 'string'
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Detail'
+        },
+        created_at: {
+            anyOf: [
+                {
+                    type: 'string',
+                    format: 'date-time'
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Created At'
+        }
+    },
+    type: 'object',
+    required: ['id', 'incident_id', 'actor_id', 'actor_email', 'action', 'detail'],
+    title: 'IncidentActivityPublic'
+} as const;
+
+export const IncidentCommentCreateSchema = {
+    properties: {
+        content: {
+            type: 'string',
+            maxLength: 2000,
+            minLength: 1,
+            title: 'Content'
+        }
+    },
+    type: 'object',
+    required: ['content'],
+    title: 'IncidentCommentCreate'
+} as const;
+
+export const IncidentCommentPublicSchema = {
+    properties: {
+        id: {
+            type: 'string',
+            format: 'uuid',
+            title: 'Id'
+        },
+        incident_id: {
+            type: 'string',
+            format: 'uuid',
+            title: 'Incident Id'
+        },
+        author_id: {
+            type: 'string',
+            format: 'uuid',
+            title: 'Author Id'
+        },
+        author_email: {
+            type: 'string',
+            title: 'Author Email'
+        },
+        content: {
+            type: 'string',
+            title: 'Content'
+        },
+        created_at: {
+            anyOf: [
+                {
+                    type: 'string',
+                    format: 'date-time'
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Created At'
+        }
+    },
+    type: 'object',
+    required: ['id', 'incident_id', 'author_id', 'author_email', 'content'],
+    title: 'IncidentCommentPublic'
+} as const;
+
+export const IncidentCommentsPublicSchema = {
+    properties: {
+        data: {
+            items: {
+                '$ref': '#/components/schemas/IncidentCommentPublic'
+            },
+            type: 'array',
+            title: 'Data'
+        },
+        count: {
+            type: 'integer',
+            title: 'Count'
+        }
+    },
+    type: 'object',
+    required: ['data', 'count'],
+    title: 'IncidentCommentsPublic'
+} as const;
+
+export const IncidentCreateSchema = {
+    properties: {
+        title: {
+            type: 'string',
+            maxLength: 255,
+            minLength: 1,
+            title: 'Title'
+        },
+        description: {
+            anyOf: [
+                {
+                    type: 'string',
+                    maxLength: 2000
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Description'
+        },
+        severity: {
+            '$ref': '#/components/schemas/IncidentSeverity',
+            default: 'Medium'
+        },
+        affected_services: {
+            anyOf: [
+                {
+                    type: 'string',
+                    maxLength: 500
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Affected Services'
+        },
+        assignee_id: {
+            anyOf: [
+                {
+                    type: 'string',
+                    format: 'uuid'
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Assignee Id'
+        }
+    },
+    type: 'object',
+    required: ['title'],
+    title: 'IncidentCreate'
+} as const;
+
+export const IncidentDetailPublicSchema = {
+    properties: {
+        title: {
+            type: 'string',
+            maxLength: 255,
+            minLength: 1,
+            title: 'Title'
+        },
+        description: {
+            anyOf: [
+                {
+                    type: 'string',
+                    maxLength: 2000
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Description'
+        },
+        severity: {
+            '$ref': '#/components/schemas/IncidentSeverity',
+            default: 'Medium'
+        },
+        status: {
+            '$ref': '#/components/schemas/IncidentStatus',
+            default: 'Open'
+        },
+        affected_services: {
+            anyOf: [
+                {
+                    type: 'string',
+                    maxLength: 500
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Affected Services'
+        },
+        investigation_notes: {
+            anyOf: [
+                {
+                    type: 'string',
+                    maxLength: 4000
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Investigation Notes'
+        },
+        resolution_notes: {
+            anyOf: [
+                {
+                    type: 'string',
+                    maxLength: 4000
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Resolution Notes'
+        },
+        id: {
+            type: 'string',
+            format: 'uuid',
+            title: 'Id'
+        },
+        reporter_id: {
+            type: 'string',
+            format: 'uuid',
+            title: 'Reporter Id'
+        },
+        reporter_email: {
+            type: 'string',
+            title: 'Reporter Email'
+        },
+        assignee_id: {
+            anyOf: [
+                {
+                    type: 'string',
+                    format: 'uuid'
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Assignee Id'
+        },
+        assignee_email: {
+            anyOf: [
+                {
+                    type: 'string'
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Assignee Email'
+        },
+        created_at: {
+            anyOf: [
+                {
+                    type: 'string',
+                    format: 'date-time'
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Created At'
+        },
+        updated_at: {
+            anyOf: [
+                {
+                    type: 'string',
+                    format: 'date-time'
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Updated At'
+        },
+        resolved_at: {
+            anyOf: [
+                {
+                    type: 'string',
+                    format: 'date-time'
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Resolved At'
+        },
+        is_owner: {
+            type: 'boolean',
+            title: 'Is Owner'
+        },
+        can_edit: {
+            type: 'boolean',
+            title: 'Can Edit'
+        },
+        can_update_status: {
+            type: 'boolean',
+            title: 'Can Update Status'
+        },
+        can_delete: {
+            type: 'boolean',
+            title: 'Can Delete'
+        }
+    },
+    type: 'object',
+    required: ['title', 'id', 'reporter_id', 'reporter_email', 'assignee_id', 'assignee_email', 'is_owner', 'can_edit', 'can_update_status', 'can_delete'],
+    title: 'IncidentDetailPublic'
+} as const;
+
+export const IncidentPublicSchema = {
+    properties: {
+        title: {
+            type: 'string',
+            maxLength: 255,
+            minLength: 1,
+            title: 'Title'
+        },
+        description: {
+            anyOf: [
+                {
+                    type: 'string',
+                    maxLength: 2000
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Description'
+        },
+        severity: {
+            '$ref': '#/components/schemas/IncidentSeverity',
+            default: 'Medium'
+        },
+        status: {
+            '$ref': '#/components/schemas/IncidentStatus',
+            default: 'Open'
+        },
+        affected_services: {
+            anyOf: [
+                {
+                    type: 'string',
+                    maxLength: 500
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Affected Services'
+        },
+        investigation_notes: {
+            anyOf: [
+                {
+                    type: 'string',
+                    maxLength: 4000
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Investigation Notes'
+        },
+        resolution_notes: {
+            anyOf: [
+                {
+                    type: 'string',
+                    maxLength: 4000
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Resolution Notes'
+        },
+        id: {
+            type: 'string',
+            format: 'uuid',
+            title: 'Id'
+        },
+        reporter_id: {
+            type: 'string',
+            format: 'uuid',
+            title: 'Reporter Id'
+        },
+        reporter_email: {
+            type: 'string',
+            title: 'Reporter Email'
+        },
+        assignee_id: {
+            anyOf: [
+                {
+                    type: 'string',
+                    format: 'uuid'
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Assignee Id'
+        },
+        assignee_email: {
+            anyOf: [
+                {
+                    type: 'string'
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Assignee Email'
+        },
+        created_at: {
+            anyOf: [
+                {
+                    type: 'string',
+                    format: 'date-time'
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Created At'
+        },
+        updated_at: {
+            anyOf: [
+                {
+                    type: 'string',
+                    format: 'date-time'
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Updated At'
+        },
+        resolved_at: {
+            anyOf: [
+                {
+                    type: 'string',
+                    format: 'date-time'
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Resolved At'
+        }
+    },
+    type: 'object',
+    required: ['title', 'id', 'reporter_id', 'reporter_email', 'assignee_id', 'assignee_email'],
+    title: 'IncidentPublic'
+} as const;
+
+export const IncidentSeveritySchema = {
+    type: 'string',
+    enum: ['Critical', 'High', 'Medium', 'Low'],
+    title: 'IncidentSeverity'
+} as const;
+
+export const IncidentStatusSchema = {
+    type: 'string',
+    enum: ['Open', 'Investigating', 'Resolved', 'Closed'],
+    title: 'IncidentStatus'
+} as const;
+
+export const IncidentUpdateSchema = {
+    properties: {
+        title: {
+            anyOf: [
+                {
+                    type: 'string',
+                    maxLength: 255,
+                    minLength: 1
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Title'
+        },
+        description: {
+            anyOf: [
+                {
+                    type: 'string',
+                    maxLength: 2000
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Description'
+        },
+        severity: {
+            anyOf: [
+                {
+                    '$ref': '#/components/schemas/IncidentSeverity'
+                },
+                {
+                    type: 'null'
+                }
+            ]
+        },
+        status: {
+            anyOf: [
+                {
+                    '$ref': '#/components/schemas/IncidentStatus'
+                },
+                {
+                    type: 'null'
+                }
+            ]
+        },
+        affected_services: {
+            anyOf: [
+                {
+                    type: 'string',
+                    maxLength: 500
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Affected Services'
+        },
+        investigation_notes: {
+            anyOf: [
+                {
+                    type: 'string',
+                    maxLength: 4000
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Investigation Notes'
+        },
+        resolution_notes: {
+            anyOf: [
+                {
+                    type: 'string',
+                    maxLength: 4000
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Resolution Notes'
+        },
+        assignee_id: {
+            anyOf: [
+                {
+                    type: 'string',
+                    format: 'uuid'
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Assignee Id'
+        }
+    },
+    type: 'object',
+    title: 'IncidentUpdate'
+} as const;
+
+export const IncidentsPublicSchema = {
+    properties: {
+        data: {
+            items: {
+                '$ref': '#/components/schemas/IncidentPublic'
+            },
+            type: 'array',
+            title: 'Data'
+        },
+        count: {
+            type: 'integer',
+            title: 'Count'
+        }
+    },
+    type: 'object',
+    required: ['data', 'count'],
+    title: 'IncidentsPublic'
+} as const;
+
 export const IssueCreateSchema = {
     properties: {
         title: {

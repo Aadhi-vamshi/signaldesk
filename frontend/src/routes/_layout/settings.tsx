@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router"
+﻿import { createFileRoute } from "@tanstack/react-router"
 
 import AccountsManager from "@/components/UserSettings/AccountsManager"
 import ChangePassword from "@/components/UserSettings/ChangePassword"
@@ -19,7 +19,7 @@ export const Route = createFileRoute("/_layout/settings")({
   head: () => ({
     meta: [
       {
-        title: "Settings - Easy Tracker",
+        title: "Settings - SignalDesk",
       },
     ],
   }),

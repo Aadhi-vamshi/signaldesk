@@ -14,7 +14,7 @@ import { User } from "./User"
 
 const baseItems: Item[] = [
   { icon: Home, title: "Dashboard", path: "/" },
-  { icon: Briefcase, title: "Issues", path: "/issues" },
+  { icon: Briefcase, title: "Incidents", path: "/incidents" },
   { icon: CalendarDays, title: "Calendar", path: "/calendar" },
 ]
 

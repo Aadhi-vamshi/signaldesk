@@ -3,7 +3,221 @@
 import type { CancelablePromise } from './core/CancelablePromise';
 import { OpenAPI } from './core/OpenAPI';
 import { request as __request } from './core/request';
-import type { IssuesReadIssuesData, IssuesReadIssuesResponse, IssuesCreateIssueData, IssuesCreateIssueResponse, IssuesReadCalendarIssuesData, IssuesReadCalendarIssuesResponse, IssuesReadIssueData, IssuesReadIssueResponse, IssuesUpdateIssueData, IssuesUpdateIssueResponse, IssuesDeleteIssueData, IssuesDeleteIssueResponse, IssuesReadCommentsData, IssuesReadCommentsResponse, IssuesCreateCommentData, IssuesCreateCommentResponse, IssuesReadSharesData, IssuesReadSharesResponse, IssuesCreateShareData, IssuesCreateShareResponse, IssuesDeleteShareData, IssuesDeleteShareResponse, LoginLoginAccessTokenData, LoginLoginAccessTokenResponse, LoginTestTokenResponse, LoginRecoverPasswordData, LoginRecoverPasswordResponse, LoginResetPasswordData, LoginResetPasswordResponse, LoginRecoverPasswordHtmlContentData, LoginRecoverPasswordHtmlContentResponse, PrivateCreateUserData, PrivateCreateUserResponse, UsersReadUsersData, UsersReadUsersResponse, UsersCreateUserData, UsersCreateUserResponse, UsersReadUserMeResponse, UsersDeleteUserMeResponse, UsersUpdateUserMeData, UsersUpdateUserMeResponse, UsersUpdatePasswordMeData, UsersUpdatePasswordMeResponse, UsersRegisterUserData, UsersRegisterUserResponse, UsersLookupUserByEmailData, UsersLookupUserByEmailResponse, UsersReadUserByIdData, UsersReadUserByIdResponse, UsersUpdateUserData, UsersUpdateUserResponse, UsersDeleteUserData, UsersDeleteUserResponse, UtilsTestEmailData, UtilsTestEmailResponse, UtilsHealthCheckResponse } from './types.gen';
+import type { IncidentsReadIncidentsData, IncidentsReadIncidentsResponse, IncidentsCreateIncidentData, IncidentsCreateIncidentResponse, IncidentsReadIncidentData, IncidentsReadIncidentResponse, IncidentsUpdateIncidentData, IncidentsUpdateIncidentResponse, IncidentsDeleteIncidentData, IncidentsDeleteIncidentResponse, IncidentsReopenIncidentData, IncidentsReopenIncidentResponse, IncidentsReadIncidentCommentsData, IncidentsReadIncidentCommentsResponse, IncidentsCreateIncidentCommentData, IncidentsCreateIncidentCommentResponse, IncidentsReadIncidentActivityData, IncidentsReadIncidentActivityResponse, IssuesReadIssuesData, IssuesReadIssuesResponse, IssuesCreateIssueData, IssuesCreateIssueResponse, IssuesReadCalendarIssuesData, IssuesReadCalendarIssuesResponse, IssuesReadIssueData, IssuesReadIssueResponse, IssuesUpdateIssueData, IssuesUpdateIssueResponse, IssuesDeleteIssueData, IssuesDeleteIssueResponse, IssuesReadCommentsData, IssuesReadCommentsResponse, IssuesCreateCommentData, IssuesCreateCommentResponse, IssuesReadSharesData, IssuesReadSharesResponse, IssuesCreateShareData, IssuesCreateShareResponse, IssuesDeleteShareData, IssuesDeleteShareResponse, LoginLoginAccessTokenData, LoginLoginAccessTokenResponse, LoginTestTokenResponse, LoginRecoverPasswordData, LoginRecoverPasswordResponse, LoginResetPasswordData, LoginResetPasswordResponse, LoginRecoverPasswordHtmlContentData, LoginRecoverPasswordHtmlContentResponse, PrivateCreateUserData, PrivateCreateUserResponse, UsersReadUsersData, UsersReadUsersResponse, UsersCreateUserData, UsersCreateUserResponse, UsersReadUserMeResponse, UsersDeleteUserMeResponse, UsersUpdateUserMeData, UsersUpdateUserMeResponse, UsersUpdatePasswordMeData, UsersUpdatePasswordMeResponse, UsersRegisterUserData, UsersRegisterUserResponse, UsersLookupUserByEmailData, UsersLookupUserByEmailResponse, UsersReadUserByIdData, UsersReadUserByIdResponse, UsersUpdateUserData, UsersUpdateUserResponse, UsersDeleteUserData, UsersDeleteUserResponse, UtilsTestEmailData, UtilsTestEmailResponse, UtilsHealthCheckResponse } from './types.gen';
+
+export class IncidentsService {
+    /**
+     * Read Incidents
+     * Retrieve incidents. Incidents are organisational records: every
+     * authenticated user can see them, with optional filters.
+     * @param data The data for the request.
+     * @param data.skip
+     * @param data.limit
+     * @param data.status
+     * @param data.severity
+     * @param data.assigneeId
+     * @param data.q
+     * @returns IncidentsPublic Successful Response
+     * @throws ApiError
+     */
+    public static readIncidents(data: IncidentsReadIncidentsData = {}): CancelablePromise<IncidentsReadIncidentsResponse> {
+        return __request(OpenAPI, {
+            method: 'GET',
+            url: '/api/v1/incidents/',
+            query: {
+                skip: data.skip,
+                limit: data.limit,
+                status: data.status,
+                severity: data.severity,
+                assignee_id: data.assigneeId,
+                q: data.q
+            },
+            errors: {
+                422: 'Validation Error'
+            }
+        });
+    }
+
+    /**
+     * Create Incident
+     * Create a new incident. It always starts with status Open.
+     * @param data The data for the request.
+     * @param data.requestBody
+     * @returns IncidentPublic Successful Response
+     * @throws ApiError
+     */
+    public static createIncident(data: IncidentsCreateIncidentData): CancelablePromise<IncidentsCreateIncidentResponse> {
+        return __request(OpenAPI, {
+            method: 'POST',
+            url: '/api/v1/incidents/',
+            body: data.requestBody,
+            mediaType: 'application/json',
+            errors: {
+                422: 'Validation Error'
+            }
+        });
+    }
+
+    /**
+     * Read Incident
+     * Get incident by ID, including the current user's permissions on it.
+     * @param data The data for the request.
+     * @param data.id
+     * @returns IncidentDetailPublic Successful Response
+     * @throws ApiError
+     */
+    public static readIncident(data: IncidentsReadIncidentData): CancelablePromise<IncidentsReadIncidentResponse> {
+        return __request(OpenAPI, {
+            method: 'GET',
+            url: '/api/v1/incidents/{id}',
+            path: {
+                id: data.id
+            },
+            errors: {
+                422: 'Validation Error'
+            }
+        });
+    }
+
+    /**
+     * Update Incident
+     * Update an incident.
+     *
+     * The reporter (or a superuser) may change any field. The assigned
+     * engineer may only change `status`, `investigation_notes`,
+     * `resolution_notes` and `assignee_id`. Every change is recorded in the
+     * activity history.
+     * @param data The data for the request.
+     * @param data.id
+     * @param data.requestBody
+     * @returns IncidentPublic Successful Response
+     * @throws ApiError
+     */
+    public static updateIncident(data: IncidentsUpdateIncidentData): CancelablePromise<IncidentsUpdateIncidentResponse> {
+        return __request(OpenAPI, {
+            method: 'PUT',
+            url: '/api/v1/incidents/{id}',
+            path: {
+                id: data.id
+            },
+            body: data.requestBody,
+            mediaType: 'application/json',
+            errors: {
+                422: 'Validation Error'
+            }
+        });
+    }
+
+    /**
+     * Delete Incident
+     * Delete an incident (with its comments and activity history).
+     * Reporter or superuser only.
+     * @param data The data for the request.
+     * @param data.id
+     * @returns Message Successful Response
+     * @throws ApiError
+     */
+    public static deleteIncident(data: IncidentsDeleteIncidentData): CancelablePromise<IncidentsDeleteIncidentResponse> {
+        return __request(OpenAPI, {
+            method: 'DELETE',
+            url: '/api/v1/incidents/{id}',
+            path: {
+                id: data.id
+            },
+            errors: {
+                422: 'Validation Error'
+            }
+        });
+    }
+
+    /**
+     * Reopen Incident
+     * Reopen a resolved or closed incident: status returns to Open and
+     * `resolved_at` is cleared.
+     * @param data The data for the request.
+     * @param data.id
+     * @returns IncidentPublic Successful Response
+     * @throws ApiError
+     */
+    public static reopenIncident(data: IncidentsReopenIncidentData): CancelablePromise<IncidentsReopenIncidentResponse> {
+        return __request(OpenAPI, {
+            method: 'POST',
+            url: '/api/v1/incidents/{id}/reopen',
+            path: {
+                id: data.id
+            },
+            errors: {
+                422: 'Validation Error'
+            }
+        });
+    }
+
+    /**
+     * Read Incident Comments
+     * List comments on an incident. Every authenticated user may read them.
+     * @param data The data for the request.
+     * @param data.id
+     * @returns IncidentCommentsPublic Successful Response
+     * @throws ApiError
+     */
+    public static readIncidentComments(data: IncidentsReadIncidentCommentsData): CancelablePromise<IncidentsReadIncidentCommentsResponse> {
+        return __request(OpenAPI, {
+            method: 'GET',
+            url: '/api/v1/incidents/{id}/comments',
+            path: {
+                id: data.id
+            },
+            errors: {
+                422: 'Validation Error'
+            }
+        });
+    }
+
+    /**
+     * Create Incident Comment
+     * Add a comment to an incident. Every authenticated user may comment.
+     * @param data The data for the request.
+     * @param data.id
+     * @param data.requestBody
+     * @returns IncidentCommentPublic Successful Response
+     * @throws ApiError
+     */
+    public static createIncidentComment(data: IncidentsCreateIncidentCommentData): CancelablePromise<IncidentsCreateIncidentCommentResponse> {
+        return __request(OpenAPI, {
+            method: 'POST',
+            url: '/api/v1/incidents/{id}/comments',
+            path: {
+                id: data.id
+            },
+            body: data.requestBody,
+            mediaType: 'application/json',
+            errors: {
+                422: 'Validation Error'
+            }
+        });
+    }
+
+    /**
+     * Read Incident Activity
+     * List the activity history of an incident (newest first).
+     * @param data The data for the request.
+     * @param data.id
+     * @returns IncidentActivitiesPublic Successful Response
+     * @throws ApiError
+     */
+    public static readIncidentActivity(data: IncidentsReadIncidentActivityData): CancelablePromise<IncidentsReadIncidentActivityResponse> {
+        return __request(OpenAPI, {
+            method: 'GET',
+            url: '/api/v1/incidents/{id}/activity',
+            path: {
+                id: data.id
+            },
+            errors: {
+                422: 'Validation Error'
+            }
+        });
+    }
+}
 
 export class IssuesService {
     /**

@@ -31,6 +31,107 @@ export type HTTPValidationError = {
     detail?: Array<ValidationError>;
 };
 
+export type IncidentActivitiesPublic = {
+    data: Array<IncidentActivityPublic>;
+    count: number;
+};
+
+export type IncidentActivityPublic = {
+    id: string;
+    incident_id: string;
+    actor_id: string;
+    actor_email: string;
+    action: string;
+    detail: (string | null);
+    created_at?: (string | null);
+};
+
+export type IncidentCommentCreate = {
+    content: string;
+};
+
+export type IncidentCommentPublic = {
+    id: string;
+    incident_id: string;
+    author_id: string;
+    author_email: string;
+    content: string;
+    created_at?: (string | null);
+};
+
+export type IncidentCommentsPublic = {
+    data: Array<IncidentCommentPublic>;
+    count: number;
+};
+
+export type IncidentCreate = {
+    title: string;
+    description?: (string | null);
+    severity?: IncidentSeverity;
+    affected_services?: (string | null);
+    assignee_id?: (string | null);
+};
+
+export type IncidentDetailPublic = {
+    title: string;
+    description?: (string | null);
+    severity?: IncidentSeverity;
+    status?: IncidentStatus;
+    affected_services?: (string | null);
+    investigation_notes?: (string | null);
+    resolution_notes?: (string | null);
+    id: string;
+    reporter_id: string;
+    reporter_email: string;
+    assignee_id: (string | null);
+    assignee_email: (string | null);
+    created_at?: (string | null);
+    updated_at?: (string | null);
+    resolved_at?: (string | null);
+    is_owner: boolean;
+    can_edit: boolean;
+    can_update_status: boolean;
+    can_delete: boolean;
+};
+
+export type IncidentPublic = {
+    title: string;
+    description?: (string | null);
+    severity?: IncidentSeverity;
+    status?: IncidentStatus;
+    affected_services?: (string | null);
+    investigation_notes?: (string | null);
+    resolution_notes?: (string | null);
+    id: string;
+    reporter_id: string;
+    reporter_email: string;
+    assignee_id: (string | null);
+    assignee_email: (string | null);
+    created_at?: (string | null);
+    updated_at?: (string | null);
+    resolved_at?: (string | null);
+};
+
+export type IncidentSeverity = 'Critical' | 'High' | 'Medium' | 'Low';
+
+export type IncidentsPublic = {
+    data: Array<IncidentPublic>;
+    count: number;
+};
+
+export type IncidentStatus = 'Open' | 'Investigating' | 'Resolved' | 'Closed';
+
+export type IncidentUpdate = {
+    title?: (string | null);
+    description?: (string | null);
+    severity?: (IncidentSeverity | null);
+    status?: (IncidentStatus | null);
+    affected_services?: (string | null);
+    investigation_notes?: (string | null);
+    resolution_notes?: (string | null);
+    assignee_id?: (string | null);
+};
+
 export type IssueCreate = {
     title: string;
     description?: (string | null);
@@ -184,6 +285,67 @@ export type ValidationError = {
         [key: string]: unknown;
     };
 };
+
+export type IncidentsReadIncidentsData = {
+    assigneeId?: (string | null);
+    limit?: number;
+    q?: (string | null);
+    severity?: (IncidentSeverity | null);
+    skip?: number;
+    status?: (IncidentStatus | null);
+};
+
+export type IncidentsReadIncidentsResponse = (IncidentsPublic);
+
+export type IncidentsCreateIncidentData = {
+    requestBody: IncidentCreate;
+};
+
+export type IncidentsCreateIncidentResponse = (IncidentPublic);
+
+export type IncidentsReadIncidentData = {
+    id: string;
+};
+
+export type IncidentsReadIncidentResponse = (IncidentDetailPublic);
+
+export type IncidentsUpdateIncidentData = {
+    id: string;
+    requestBody: IncidentUpdate;
+};
+
+export type IncidentsUpdateIncidentResponse = (IncidentPublic);
+
+export type IncidentsDeleteIncidentData = {
+    id: string;
+};
+
+export type IncidentsDeleteIncidentResponse = (Message);
+
+export type IncidentsReopenIncidentData = {
+    id: string;
+};
+
+export type IncidentsReopenIncidentResponse = (IncidentPublic);
+
+export type IncidentsReadIncidentCommentsData = {
+    id: string;
+};
+
+export type IncidentsReadIncidentCommentsResponse = (IncidentCommentsPublic);
+
+export type IncidentsCreateIncidentCommentData = {
+    id: string;
+    requestBody: IncidentCommentCreate;
+};
+
+export type IncidentsCreateIncidentCommentResponse = (IncidentCommentPublic);
+
+export type IncidentsReadIncidentActivityData = {
+    id: string;
+};
+
+export type IncidentsReadIncidentActivityResponse = (IncidentActivitiesPublic);
 
 export type IssuesReadIssuesData = {
     assigneeId?: (string | null);

@@ -69,6 +69,17 @@ class User(UserBase, table=True):
     issue_shares: list[IssueShare] = Relationship(
         back_populates="user", cascade_delete=True
     )
+    reported_incidents: list[Incident] = Relationship(
+        back_populates="reporter",
+        sa_relationship_kwargs={
+            "foreign_keys": "Incident.reporter_id",
+            "passive_deletes": "all",
+        },
+    )
+    assigned_incidents: list[Incident] = Relationship(
+        back_populates="assignee",
+        sa_relationship_kwargs={"foreign_keys": "Incident.assignee_id"},
+    )
 
 
 # Properties to return via API, id is always required
@@ -245,6 +256,204 @@ class IssueSharePublic(SQLModel):
 
 class IssueSharesPublic(SQLModel):
     data: list[IssueSharePublic]
+
+
+# ---------------------------------------------------------------------------
+# Incidents
+# ---------------------------------------------------------------------------
+
+
+class IncidentSeverity(StrEnum):
+    CRITICAL = "Critical"
+    HIGH = "High"
+    MEDIUM = "Medium"
+    LOW = "Low"
+
+
+class IncidentStatus(StrEnum):
+    OPEN = "Open"
+    INVESTIGATING = "Investigating"
+    RESOLVED = "Resolved"
+    CLOSED = "Closed"
+
+
+# Shared properties. `severity`/`status` are stored as plain varchars (not
+# native Postgres enums) so allowed values stay an app-level concern, exactly
+# like Issue.status.
+class IncidentBase(SQLModel):
+    title: str = Field(min_length=1, max_length=255)
+    description: str | None = Field(default=None, max_length=2000)
+    severity: IncidentSeverity = Field(
+        default=IncidentSeverity.MEDIUM, sa_column=Column(String(20), nullable=False)
+    )
+    status: IncidentStatus = Field(
+        default=IncidentStatus.OPEN, sa_column=Column(String(20), nullable=False)
+    )
+    # Comma-separated list of affected service names, e.g. "api, payments".
+    affected_services: str | None = Field(default=None, max_length=500)
+    investigation_notes: str | None = Field(default=None, max_length=4000)
+    resolution_notes: str | None = Field(default=None, max_length=4000)
+
+
+# Properties to receive on incident creation. Incidents always start Open;
+# `status` and the note fields are managed through the workflow endpoints.
+class IncidentCreate(SQLModel):
+    title: str = Field(min_length=1, max_length=255)
+    description: str | None = Field(default=None, max_length=2000)
+    severity: IncidentSeverity = IncidentSeverity.MEDIUM
+    affected_services: str | None = Field(default=None, max_length=500)
+    assignee_id: uuid.UUID | None = None
+
+
+# Properties to receive on incident update
+class IncidentUpdate(SQLModel):
+    title: str | None = Field(default=None, min_length=1, max_length=255)
+    description: str | None = Field(default=None, max_length=2000)
+    severity: IncidentSeverity | None = None
+    status: IncidentStatus | None = None
+    affected_services: str | None = Field(default=None, max_length=500)
+    investigation_notes: str | None = Field(default=None, max_length=4000)
+    resolution_notes: str | None = Field(default=None, max_length=4000)
+    assignee_id: uuid.UUID | None = None
+
+
+# Database model, database table inferred from class name
+class Incident(IncidentBase, table=True):
+    id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True)
+    created_at: datetime | None = Field(
+        default_factory=get_datetime_utc,
+        sa_type=DateTime(timezone=True),  # type: ignore
+    )
+    updated_at: datetime | None = Field(
+        default_factory=get_datetime_utc,
+        sa_type=DateTime(timezone=True),  # type: ignore
+    )
+    # Set when the incident reaches Resolved; cleared again when reopened.
+    resolved_at: datetime | None = Field(
+        default=None,
+        sa_type=DateTime(timezone=True),  # type: ignore
+    )
+    reporter_id: uuid.UUID = Field(
+        foreign_key="user.id", nullable=False, ondelete="RESTRICT"
+    )
+    assignee_id: uuid.UUID | None = Field(
+        default=None, foreign_key="user.id", nullable=True, ondelete="SET NULL"
+    )
+
+    reporter: User = Relationship(
+        back_populates="reported_incidents",
+        sa_relationship_kwargs={"foreign_keys": "Incident.reporter_id"},
+    )
+    assignee: User | None = Relationship(
+        back_populates="assigned_incidents",
+        sa_relationship_kwargs={"foreign_keys": "Incident.assignee_id"},
+    )
+    comments: list[IncidentComment] = Relationship(
+        back_populates="incident", cascade_delete=True
+    )
+    activities: list[IncidentActivity] = Relationship(
+        back_populates="incident", cascade_delete=True
+    )
+
+
+# Properties to return via API, id is always required
+class IncidentPublic(IncidentBase):
+    id: uuid.UUID
+    reporter_id: uuid.UUID
+    reporter_email: str
+    assignee_id: uuid.UUID | None
+    assignee_email: str | None
+    created_at: datetime | None = None
+    updated_at: datetime | None = None
+    resolved_at: datetime | None = None
+
+
+# Single-incident response, includes the current user's permissions
+class IncidentDetailPublic(IncidentPublic):
+    is_owner: bool
+    can_edit: bool
+    can_update_status: bool
+    can_delete: bool
+
+
+class IncidentsPublic(SQLModel):
+    data: list[IncidentPublic]
+    count: int
+
+
+# Properties to receive on incident comment creation
+class IncidentCommentCreate(SQLModel):
+    content: str = Field(min_length=1, max_length=2000)
+
+
+# Database model, database table inferred from class name
+class IncidentComment(SQLModel, table=True):
+    id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True)
+    incident_id: uuid.UUID = Field(
+        foreign_key="incident.id", nullable=False, ondelete="CASCADE"
+    )
+    author_id: uuid.UUID = Field(
+        foreign_key="user.id", nullable=False, ondelete="RESTRICT"
+    )
+    content: str = Field(max_length=2000)
+    created_at: datetime | None = Field(
+        default_factory=get_datetime_utc,
+        sa_type=DateTime(timezone=True),  # type: ignore
+    )
+
+    incident: Incident = Relationship(back_populates="comments")
+    author: User = Relationship()
+
+
+class IncidentCommentPublic(SQLModel):
+    id: uuid.UUID
+    incident_id: uuid.UUID
+    author_id: uuid.UUID
+    author_email: str
+    content: str
+    created_at: datetime | None = None
+
+
+class IncidentCommentsPublic(SQLModel):
+    data: list[IncidentCommentPublic]
+    count: int
+
+
+# Activity history entries: created, status_changed, severity_changed,
+# assignment_changed, details_updated, investigation_notes_updated,
+# resolution_notes_updated, reopened.
+class IncidentActivity(SQLModel, table=True):
+    id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True)
+    incident_id: uuid.UUID = Field(
+        foreign_key="incident.id", nullable=False, ondelete="CASCADE"
+    )
+    actor_id: uuid.UUID = Field(
+        foreign_key="user.id", nullable=False, ondelete="RESTRICT"
+    )
+    action: str = Field(max_length=50)
+    detail: str | None = Field(default=None, max_length=500)
+    created_at: datetime | None = Field(
+        default_factory=get_datetime_utc,
+        sa_type=DateTime(timezone=True),  # type: ignore
+    )
+
+    incident: Incident = Relationship(back_populates="activities")
+    actor: User = Relationship()
+
+
+class IncidentActivityPublic(SQLModel):
+    id: uuid.UUID
+    incident_id: uuid.UUID
+    actor_id: uuid.UUID
+    actor_email: str
+    action: str
+    detail: str | None
+    created_at: datetime | None = None
+
+
+class IncidentActivitiesPublic(SQLModel):
+    data: list[IncidentActivityPublic]
+    count: int
 
 
 # Generic message

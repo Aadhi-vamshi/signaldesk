@@ -1,4 +1,4 @@
-import { useSuspenseQuery } from "@tanstack/react-query"
+﻿import { useSuspenseQuery } from "@tanstack/react-query"
 import { createFileRoute, useNavigate } from "@tanstack/react-router"
 import { LayoutGrid, List, Search } from "lucide-react"
 import { Suspense } from "react"
@@ -39,7 +39,7 @@ export const Route = createFileRoute("/_layout/issues/")({
   head: () => ({
     meta: [
       {
-        title: "Issues - Easy Tracker",
+        title: "Issues - SignalDesk",
       },
     ],
   }),

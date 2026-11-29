@@ -1,4 +1,4 @@
-# Easy Tracker
+# SignalDesk
 
 > A modern, open-source issue tracker with collaboration, due-date calendars, and multi-account switching, built with FastAPI and React.
 
@@ -6,14 +6,13 @@
 [![Project Status](https://img.shields.io/badge/status-active%20development-brightgreen.svg)](#project-status)
 [![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)](https://react.dev/)
-[![Live Demo](https://img.shields.io/badge/demo-live-blueviolet?logo=railway&logoColor=white)](https://frontend-production-3125.up.railway.app)
 [![Final Project Report](https://img.shields.io/badge/report-Project%20Report-4285F4?logo=adobeacrobatreader&logoColor=white)](docs/ProjectReport.pdf)
 
-Easy Tracker is an open-source issue-tracking application built with FastAPI, React, PostgreSQL, and Docker.
+SignalDesk is an open-source issue-tracking application built with FastAPI, React, PostgreSQL, and Docker.
 
 The project is a modernized version of an earlier Flask-based issue tracker. It provides authentication, issue management, assignment, sharing, comments, progress tracking, due-date calendar views, and fast multi-account switching in a typed full-stack architecture.
 
-Repository: https://github.com/FastIssue-Team/fastapi-issue-tracker
+Repository: https://github.com/Aadhi-vamshi/signaldesk
 
 ## Project Status
 
@@ -35,7 +34,7 @@ Completed work includes:
 - [x] Optional issue due dates
 - [x] Dashboard calendar
 - [x] Display issues on their corresponding deadline dates
-- [x] Save multiple Easy Tracker accounts
+- [x] Save multiple SignalDesk accounts
 - [x] Fast switching between saved accounts
 - [x] Predefined and custom account tags
 - [x] Account color customization
@@ -44,13 +43,13 @@ Completed work includes:
 - [x] Playwright end-to-end tests
 - [x] Pre-commit checks
 - [x] GitHub Actions continuous integration
-- [x] Production deployment on Railway
+- [x] Docker Compose deployment configuration
 
 The repository is runnable from the `main` branch, and the main issue-management, calendar, and account-switching workflows function end to end.
 
-## Why Easy Tracker?
+## Why SignalDesk?
 
-Many issue trackers are either too limited for team collaboration or too complex for small projects. Easy Tracker aims for a practical middle ground:
+Many issue trackers are either too limited for team collaboration or too complex for small projects. SignalDesk aims for a practical middle ground:
 
 - Simple enough to start using quickly
 - Structured enough for real team workflows
@@ -59,9 +58,9 @@ Many issue trackers are either too limited for team collaboration or too complex
 - Fully typed from database models to frontend API calls
 - Extensible for future integrations and automation
 
-## Major Additions by the FastIssue Team
+## Project Enhancements
 
-The FastIssue Team extended the migrated issue tracker with two major user-facing features:
+SignalDesk builds on its issue-tracking foundation with a due-date calendar, multi-account switching, and dedicated incident-management workflows:
 
 ### Due-date calendar
 
@@ -69,43 +68,43 @@ Issues can now include optional due dates and appear on a dashboard calendar on 
 
 ### Multi-account switching
 
-Users can save and quickly switch between multiple Easy Tracker accounts without repeatedly completing the full logout and login workflow. Saved accounts can be labeled with predefined or custom tags and assigned distinct colors for easier identification.
+Users can save and quickly switch between multiple SignalDesk accounts without repeatedly completing the full logout and login workflow. Saved accounts can be labeled with predefined or custom tags and assigned distinct colors for easier identification.
 
-The team also improved the user interface, documentation, deployment workflow, automated testing, and open-source attribution.
+The project also includes improvements to the user interface, documentation, automated testing, and deployment configuration.
 
 ## Demo
 
-The annotated screenshots below highlight the main workflows and user-facing additions delivered by the FastIssue Team. Select any image to view it at full resolution.
+The annotated screenshots below highlight the main workflows and user-facing additions delivered by the SignalDesk project. Select any image to view it at full resolution.
 
 ### Dashboard overview
 
 The dashboard summarizes issue status and surfaces due-soon, assigned, and recently updated work.
 
-[![Annotated Easy Tracker dashboard with issue summary cards and task highlights](docs/images/demo/dashboard-overview.png)](docs/images/demo/dashboard-overview.png)
+[![Annotated SignalDesk dashboard with issue summary cards and task highlights](docs/images/demo/dashboard-overview.png)](docs/images/demo/dashboard-overview.png)
 
 ### Issue management
 
 The issue list supports filtering, list and board views, quick issue creation, and due-date visibility.
 
-[![Annotated Easy Tracker issue list with filters, view controls, and due dates](docs/images/demo/issue-management.png)](docs/images/demo/issue-management.png)
+[![Annotated SignalDesk issue list with filters, view controls, and due dates](docs/images/demo/issue-management.png)](docs/images/demo/issue-management.png)
 
 ### Issue creation
 
 The creation dialog captures the title, description, priority, optional due date, and assignee in one workflow.
 
-[![Annotated Easy Tracker add-issue dialog with priority, due-date, and assignee fields](docs/images/demo/add-issue-dialog.png)](docs/images/demo/add-issue-dialog.png)
+[![Annotated SignalDesk add-issue dialog with priority, due-date, and assignee fields](docs/images/demo/add-issue-dialog.png)](docs/images/demo/add-issue-dialog.png)
 
 ### Due-date calendar
 
 The calendar groups visible issues by deadline and provides month-based navigation.
 
-[![Annotated Easy Tracker calendar showing deadline-based issue tracking](docs/images/demo/due-date-calendar.png)](docs/images/demo/due-date-calendar.png)
+[![Annotated SignalDesk calendar showing deadline-based issue tracking](docs/images/demo/due-date-calendar.png)](docs/images/demo/due-date-calendar.png)
 
 ### Account access
 
 The account menu provides access to saved-account switching, account setup, user settings, and session controls.
 
-[![Annotated Easy Tracker account menu with account, settings, and logout actions](docs/images/demo/account-access-menu.png)](docs/images/demo/account-access-menu.png)
+[![Annotated SignalDesk account menu with account, settings, and logout actions](docs/images/demo/account-access-menu.png)](docs/images/demo/account-access-menu.png)
 
 ## Features
 
@@ -127,6 +126,16 @@ The account menu provides access to saved-account switching, account setup, user
 - Track issue progress
 - View issue creation and update information
 
+### Incident management
+
+- Create and search incidents
+- Filter incidents by status and severity
+- Assign incidents to users
+- Update incident severity, status, affected services, and investigation notes
+- Record resolution notes
+- Add comments and view incident activity history
+- Apply permission-aware incident editing and status updates
+
 ### Calendar and due dates
 
 - Add an optional due date to an issue
@@ -139,7 +148,7 @@ The account menu provides access to saved-account switching, account setup, user
 
 ### Multi-account switching
 
-- Save multiple Easy Tracker accounts
+- Save multiple SignalDesk accounts
 - Switch between saved accounts without repeating the full logout and login process
 - Assign predefined tags such as `Work`, `Personal`, or `Company`
 - Create custom account tags
@@ -188,7 +197,7 @@ The account menu provides access to saved-account switching, account setup, user
 - End-to-end browser tests (Playwright)
 - Docker Compose for development and deployment
 - Continuous integration with GitHub Actions
-- Production deployment on Railway, with Traefik/HTTPS support for self-hosting
+- Docker Compose deployment configuration with Traefik/HTTPS support for self-hosting
 
 ## Technology Stack
 
@@ -220,7 +229,7 @@ The account menu provides access to saved-account switching, account setup, user
 
 ## Architecture
 
-Easy Tracker uses a separated full-stack architecture:
+SignalDesk uses a separated full-stack architecture:
 
 - The FastAPI backend provides authentication, issue-management APIs, authorization rules, and database access.
 - The React frontend provides the user interface for authentication, issue management, collaboration, and progress tracking.
@@ -310,7 +319,7 @@ The dashboard calendar uses issue due-date data returned by the issue API and ap
 ## Repository Layout
 
 ```text
-fastapi-issue-tracker/
+signaldesk/
 ├── backend/                # FastAPI application
 │   ├── app/
 │   │   ├── api/routes/     # login, users, issues route modules
@@ -350,8 +359,8 @@ fastapi-issue-tracker/
 ### Installation
 
 ```bash
-git clone https://github.com/FastIssue-Team/fastapi-issue-tracker.git
-cd fastapi-issue-tracker
+git clone https://github.com/Aadhi-vamshi/signaldesk.git
+cd signaldesk
 cp .env.example .env
 ```
 
@@ -412,7 +421,7 @@ bun run dev
 Secrets must not be committed to Git; `.env` is git-ignored. `.env.example` documents every variable, including:
 
 ```dotenv
-PROJECT_NAME="FastAPI Issue Tracker"
+PROJECT_NAME="SignalDesk"
 SECRET_KEY="replace-with-a-secure-random-value"
 FIRST_SUPERUSER="admin@example.com"
 FIRST_SUPERUSER_PASSWORD="replace-me"
@@ -462,7 +471,7 @@ CI runs the backend test suite, Playwright end-to-end tests, and pre-commit chec
 
 ## Deployment
 
-The application is deployed on [Railway](https://railway.com/), with the backend and frontend as separate services sharing a managed PostgreSQL database. See [deployment.md](deployment.md) for the general Docker/Traefik-based deployment guide this project builds on.
+Deployment instructions are provided in [deployment.md](deployment.md). Configure your own hosting provider, backend, frontend, and PostgreSQL database before publishing a live deployment.
 
 When deploying schema changes, make sure the backend service's start command runs migrations before serving traffic, e.g.:
 
@@ -501,7 +510,7 @@ bash scripts/prestart.sh && fastapi run --workers 4
 
 ### Phase 5 — Multi-account switching ✅
 
-- Save multiple Easy Tracker accounts
+- Save multiple SignalDesk accounts
 - Switch between saved accounts
 - Add predefined and custom account tags
 - Assign account colors
@@ -537,16 +546,16 @@ Please keep architectural proposals and large feature additions in an issue befo
 
 ## Inspiration and References
 
-Easy Tracker draws inspiration from:
+SignalDesk draws inspiration from:
 
 - [Full Stack FastAPI Template](https://github.com/fastapi/full-stack-fastapi-template) — application architecture, tooling, testing, and deployment conventions
 - [OmarMashal0/issue-tracker](https://github.com/OmarMashal0/issue-tracker) — lightweight issue tracking, sharing, permissions, and comments
 
-Easy Tracker builds on and adapts open-source project structures and ideas while adding substantial new implementation, features, and documentation. Referenced projects remain subject to their respective licenses.
+SignalDesk builds on and adapts open-source project structures and ideas while adding substantial new implementation, features, and documentation. Referenced projects remain subject to their respective licenses.
 
 ## Attribution
 
-Easy Tracker was migrated from an earlier Flask-based issue tracker and uses components adapted from the Full Stack FastAPI Template.
+SignalDesk was migrated from an earlier Flask-based issue tracker and uses components adapted from the Full Stack FastAPI Template.
 
 Relevant third-party license and attribution information is available in:
 
@@ -562,4 +571,4 @@ This project is licensed under the [MIT License](LICENSE).
 
 ## Acknowledgements
 
-Thanks to the FastAPI community and the maintainers of the open-source projects that helped shape Easy Tracker's technical and product direction.
+Thanks to the FastAPI community and the maintainers of the open-source projects that helped shape SignalDesk's technical and product direction.

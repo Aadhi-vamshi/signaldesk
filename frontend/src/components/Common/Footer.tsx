@@ -1,4 +1,4 @@
-import { FaGithub } from "react-icons/fa"
+﻿import { FaGithub } from "react-icons/fa"
 
 const socialLinks = [
   {
@@ -15,7 +15,7 @@ export function Footer() {
     <footer className="border-t py-4 px-6">
       <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
         <p className="text-muted-foreground text-sm">
-          Easy Tracker &copy; {currentYear}
+          SignalDesk &copy; {currentYear}
         </p>
         <div className="flex items-center gap-4">
           {socialLinks.map(({ icon: Icon, href, label }) => (
