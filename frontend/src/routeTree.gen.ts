@@ -9,14 +9,15 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as IndexRouteImport } from './routes/index'
 import { Route as LayoutRouteImport } from './routes/_layout'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as RecoverPasswordRouteImport } from './routes/recover-password'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SignupRouteImport } from './routes/signup'
-import { Route as LayoutIndexRouteImport } from './routes/_layout/index'
 import { Route as LayoutAdminRouteImport } from './routes/_layout/admin'
 import { Route as LayoutCalendarRouteImport } from './routes/_layout/calendar'
+import { Route as LayoutDashboardRouteImport } from './routes/_layout/dashboard'
 import { Route as LayoutIncidentsRouteImport } from './routes/_layout/incidents'
 import { Route as LayoutIssuesRouteImport } from './routes/_layout/issues'
 import { Route as LayoutSettingsRouteImport } from './routes/_layout/settings'
@@ -25,6 +26,11 @@ import { Route as LayoutIncidentsIncidentIdRouteImport } from './routes/_layout/
 import { Route as LayoutIssuesIndexRouteImport } from './routes/_layout/issues/index'
 import { Route as LayoutIssuesIssueIdRouteImport } from './routes/_layout/issues/$issueId'
 
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LayoutRoute = LayoutRouteImport.update({
   id: '/_layout',
   getParentRoute: () => rootRouteImport,
@@ -49,11 +55,6 @@ const SignupRoute = SignupRouteImport.update({
   path: '/signup',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LayoutIndexRoute = LayoutIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => LayoutRoute,
-} as any)
 const LayoutAdminRoute = LayoutAdminRouteImport.update({
   id: '/admin',
   path: '/admin',
@@ -62,6 +63,11 @@ const LayoutAdminRoute = LayoutAdminRouteImport.update({
 const LayoutCalendarRoute = LayoutCalendarRouteImport.update({
   id: '/calendar',
   path: '/calendar',
+  getParentRoute: () => LayoutRoute,
+} as any)
+const LayoutDashboardRoute = LayoutDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
   getParentRoute: () => LayoutRoute,
 } as any)
 const LayoutIncidentsRoute = LayoutIncidentsRouteImport.update({
@@ -102,13 +108,14 @@ const LayoutIssuesIssueIdRoute = LayoutIssuesIssueIdRouteImport.update({
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof LayoutIndexRoute
+  '/': typeof IndexRoute
   '/login': typeof LoginRoute
   '/recover-password': typeof RecoverPasswordRoute
   '/reset-password': typeof ResetPasswordRoute
   '/signup': typeof SignupRoute
   '/admin': typeof LayoutAdminRoute
   '/calendar': typeof LayoutCalendarRoute
+  '/dashboard': typeof LayoutDashboardRoute
   '/incidents': typeof LayoutIncidentsRouteWithChildren
   '/issues': typeof LayoutIssuesRouteWithChildren
   '/settings': typeof LayoutSettingsRoute
@@ -118,14 +125,15 @@ export interface FileRoutesByFullPath {
   '/issues/': typeof LayoutIssuesIndexRoute
 }
 export interface FileRoutesByTo {
+  '/': typeof IndexRoute
   '/login': typeof LoginRoute
   '/recover-password': typeof RecoverPasswordRoute
   '/reset-password': typeof ResetPasswordRoute
   '/signup': typeof SignupRoute
   '/admin': typeof LayoutAdminRoute
   '/calendar': typeof LayoutCalendarRoute
+  '/dashboard': typeof LayoutDashboardRoute
   '/settings': typeof LayoutSettingsRoute
-  '/': typeof LayoutIndexRoute
   '/incidents/$incidentId': typeof LayoutIncidentsIncidentIdRoute
   '/issues/$issueId': typeof LayoutIssuesIssueIdRoute
   '/incidents': typeof LayoutIncidentsIndexRoute
@@ -133,6 +141,7 @@ export interface FileRoutesByTo {
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
+  '/': typeof IndexRoute
   '/_layout': typeof LayoutRouteWithChildren
   '/login': typeof LoginRoute
   '/recover-password': typeof RecoverPasswordRoute
@@ -140,10 +149,10 @@ export interface FileRoutesById {
   '/signup': typeof SignupRoute
   '/_layout/admin': typeof LayoutAdminRoute
   '/_layout/calendar': typeof LayoutCalendarRoute
+  '/_layout/dashboard': typeof LayoutDashboardRoute
   '/_layout/incidents': typeof LayoutIncidentsRouteWithChildren
   '/_layout/issues': typeof LayoutIssuesRouteWithChildren
   '/_layout/settings': typeof LayoutSettingsRoute
-  '/_layout/': typeof LayoutIndexRoute
   '/_layout/incidents/$incidentId': typeof LayoutIncidentsIncidentIdRoute
   '/_layout/issues/$issueId': typeof LayoutIssuesIssueIdRoute
   '/_layout/incidents/': typeof LayoutIncidentsIndexRoute
@@ -159,6 +168,7 @@ export interface FileRouteTypes {
     | '/signup'
     | '/admin'
     | '/calendar'
+    | '/dashboard'
     | '/incidents'
     | '/issues'
     | '/settings'
@@ -168,20 +178,22 @@ export interface FileRouteTypes {
     | '/issues/'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/'
     | '/login'
     | '/recover-password'
     | '/reset-password'
     | '/signup'
     | '/admin'
     | '/calendar'
+    | '/dashboard'
     | '/settings'
-    | '/'
     | '/incidents/$incidentId'
     | '/issues/$issueId'
     | '/incidents'
     | '/issues'
   id:
     | '__root__'
+    | '/'
     | '/_layout'
     | '/login'
     | '/recover-password'
@@ -189,10 +201,10 @@ export interface FileRouteTypes {
     | '/signup'
     | '/_layout/admin'
     | '/_layout/calendar'
+    | '/_layout/dashboard'
     | '/_layout/incidents'
     | '/_layout/issues'
     | '/_layout/settings'
-    | '/_layout/'
     | '/_layout/incidents/$incidentId'
     | '/_layout/issues/$issueId'
     | '/_layout/incidents/'
@@ -200,6 +212,7 @@ export interface FileRouteTypes {
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
+  IndexRoute: typeof IndexRoute
   LayoutRoute: typeof LayoutRouteWithChildren
   LoginRoute: typeof LoginRoute
   RecoverPasswordRoute: typeof RecoverPasswordRoute
@@ -209,6 +222,13 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_layout': {
       id: '/_layout'
       path: ''
@@ -244,13 +264,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SignupRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_layout/': {
-      id: '/_layout/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof LayoutIndexRouteImport
-      parentRoute: typeof LayoutRoute
-    }
     '/_layout/admin': {
       id: '/_layout/admin'
       path: '/admin'
@@ -263,6 +276,13 @@ declare module '@tanstack/react-router' {
       path: '/calendar'
       fullPath: '/calendar'
       preLoaderRoute: typeof LayoutCalendarRouteImport
+      parentRoute: typeof LayoutRoute
+    }
+    '/_layout/dashboard': {
+      id: '/_layout/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof LayoutDashboardRouteImport
       parentRoute: typeof LayoutRoute
     }
     '/_layout/incidents': {
@@ -348,25 +368,26 @@ const LayoutIssuesRouteWithChildren = LayoutIssuesRoute._addFileChildren(
 interface LayoutRouteChildren {
   LayoutAdminRoute: typeof LayoutAdminRoute
   LayoutCalendarRoute: typeof LayoutCalendarRoute
+  LayoutDashboardRoute: typeof LayoutDashboardRoute
   LayoutIncidentsRoute: typeof LayoutIncidentsRouteWithChildren
   LayoutIssuesRoute: typeof LayoutIssuesRouteWithChildren
   LayoutSettingsRoute: typeof LayoutSettingsRoute
-  LayoutIndexRoute: typeof LayoutIndexRoute
 }
 
 const LayoutRouteChildren: LayoutRouteChildren = {
   LayoutAdminRoute: LayoutAdminRoute,
   LayoutCalendarRoute: LayoutCalendarRoute,
+  LayoutDashboardRoute: LayoutDashboardRoute,
   LayoutIncidentsRoute: LayoutIncidentsRouteWithChildren,
   LayoutIssuesRoute: LayoutIssuesRouteWithChildren,
   LayoutSettingsRoute: LayoutSettingsRoute,
-  LayoutIndexRoute: LayoutIndexRoute,
 }
 
 const LayoutRouteWithChildren =
   LayoutRoute._addFileChildren(LayoutRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
+  IndexRoute: IndexRoute,
   LayoutRoute: LayoutRouteWithChildren,
   LoginRoute: LoginRoute,
   RecoverPasswordRoute: RecoverPasswordRoute,
