@@ -19,6 +19,7 @@ function Incidents() {
   const [description, setDescription] = useState('')
   const [newSeverity, setNewSeverity] = useState('Medium')
   const [affectedServices, setAffectedServices] = useState('')
+  const [dueDate, setDueDate] = useState('')
 
   const incidentsQuery = useQuery({
     queryKey: ['incidents', query, status, severity],
@@ -37,6 +38,7 @@ function Incidents() {
         description: description.trim() || null,
         severity: newSeverity as 'Critical' | 'High' | 'Medium' | 'Low',
         affected_services: affectedServices.trim() || null,
+        due_date: dueDate || null,
       },
     }),
     onSuccess: async () => {
@@ -45,6 +47,7 @@ function Incidents() {
       setDescription('')
       setNewSeverity('Medium')
       setAffectedServices('')
+      setDueDate('')
       setShowForm(false)
     },
   })
@@ -105,6 +108,10 @@ function Incidents() {
                 className="h-10 rounded-md border bg-background px-3 font-normal" />
             </label>
           </div>
+          <label className='flex flex-col gap-1 text-sm font-medium'>
+            Due date (optional)
+            <input type='date' value={dueDate} onChange={e => setDueDate(e.target.value)} className='h-10 rounded-md border bg-background px-3 font-normal' />
+          </label>
           {createMutation.isError && (
             <p role="alert" className="text-sm text-destructive">
               Could not create incident. Please try again.

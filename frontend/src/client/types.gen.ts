@@ -69,6 +69,7 @@ export type IncidentCreate = {
     description?: (string | null);
     severity?: IncidentSeverity;
     affected_services?: (string | null);
+    due_date?: (string | null);
     assignee_id?: (string | null);
 };
 
@@ -78,6 +79,7 @@ export type IncidentDetailPublic = {
     severity?: IncidentSeverity;
     status?: IncidentStatus;
     affected_services?: (string | null);
+    due_date?: (string | null);
     investigation_notes?: (string | null);
     resolution_notes?: (string | null);
     id: string;
@@ -100,6 +102,7 @@ export type IncidentPublic = {
     severity?: IncidentSeverity;
     status?: IncidentStatus;
     affected_services?: (string | null);
+    due_date?: (string | null);
     investigation_notes?: (string | null);
     resolution_notes?: (string | null);
     id: string;
@@ -127,6 +130,7 @@ export type IncidentUpdate = {
     severity?: (IncidentSeverity | null);
     status?: (IncidentStatus | null);
     affected_services?: (string | null);
+    due_date?: (string | null);
     investigation_notes?: (string | null);
     resolution_notes?: (string | null);
     assignee_id?: (string | null);

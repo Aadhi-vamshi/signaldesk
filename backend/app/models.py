@@ -291,6 +291,7 @@ class IncidentBase(SQLModel):
     )
     # Comma-separated list of affected service names, e.g. "api, payments".
     affected_services: str | None = Field(default=None, max_length=500)
+    due_date: date | None = None
     investigation_notes: str | None = Field(default=None, max_length=4000)
     resolution_notes: str | None = Field(default=None, max_length=4000)
 
@@ -302,6 +303,7 @@ class IncidentCreate(SQLModel):
     description: str | None = Field(default=None, max_length=2000)
     severity: IncidentSeverity = IncidentSeverity.MEDIUM
     affected_services: str | None = Field(default=None, max_length=500)
+    due_date: date | None = None
     assignee_id: uuid.UUID | None = None
 
 
@@ -312,6 +314,7 @@ class IncidentUpdate(SQLModel):
     severity: IncidentSeverity | None = None
     status: IncidentStatus | None = None
     affected_services: str | None = Field(default=None, max_length=500)
+    due_date: date | None = None
     investigation_notes: str | None = Field(default=None, max_length=4000)
     resolution_notes: str | None = Field(default=None, max_length=4000)
     assignee_id: uuid.UUID | None = None

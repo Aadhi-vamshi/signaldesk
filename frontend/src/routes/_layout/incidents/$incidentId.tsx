@@ -20,6 +20,7 @@ function IncidentDetail() {
   const [description, setDescription] = useState('')
   const [severity, setSeverity] = useState<IncidentSeverity>('Medium')
   const [affectedServices, setAffectedServices] = useState('')
+  const [dueDate, setDueDate] = useState('')
   const [assigneeId, setAssigneeId] = useState('')
   const [investigationNotes, setInvestigationNotes] = useState('')
   const [resolutionNotes, setResolutionNotes] = useState('')
@@ -53,6 +54,7 @@ function IncidentDetail() {
     setDescription(incident.description || '')
     setSeverity(incident.severity || 'Medium')
     setAffectedServices(incident.affected_services || '')
+    setDueDate(incident.due_date || '')
     setAssigneeId(incident.assignee_id || '')
     setInvestigationNotes(incident.investigation_notes || '')
     setResolutionNotes(incident.resolution_notes || '')
@@ -110,6 +112,7 @@ function IncidentDetail() {
       description: description.trim() || null,
       severity,
       affected_services: affectedServices.trim() || null,
+      due_date: dueDate || null,
       assignee_id: assigneeId || null,
       investigation_notes: investigationNotes.trim() || null,
       resolution_notes: resolutionNotes.trim() || null,
@@ -131,7 +134,7 @@ function IncidentDetail() {
     return (
       <div className="flex flex-col gap-4">
         <Link to="/incidents" className="text-sm text-muted-foreground hover:underline">
-           BBack to incidents
+          ← Back to incidents
         </Link>
         <p className="text-destructive">Unable to load this incident.</p>
       </div>
@@ -145,7 +148,7 @@ function IncidentDetail() {
   return (
     <div className="flex flex-col gap-6">
       <Link to="/incidents" className="text-sm text-muted-foreground hover:underline">
-         BBack to incidents
+        ← Back to incidents
       </Link>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -218,6 +221,11 @@ function IncidentDetail() {
               placeholder="e.g. API, Database, Authentication"
               className="h-10 rounded-md border bg-background px-3 font-normal"
             />
+          </label>
+
+          <label className="flex flex-col gap-1 text-sm font-medium">
+            Due date
+            <input type="date" value={dueDate} onChange={event => setDueDate(event.target.value)} className="h-10 rounded-md border bg-background px-3 font-normal" />
           </label>
 
           <label className="flex flex-col gap-1 text-sm font-medium">
@@ -330,6 +338,11 @@ function IncidentDetail() {
             </div>
 
             <div>
+              <p className="text-sm font-medium">Due date</p>
+              <p className="mt-1 text-sm">{incident.due_date ? new Date(incident.due_date + 'T00:00:00').toLocaleDateString() : 'Not set'}</p>
+            </div>
+
+            <div>
               <p className="text-sm font-medium">Assigned to</p>
               <p className="mt-1 text-sm">{incident.assignee_email || 'Unassigned'}</p>
             </div>
@@ -402,7 +415,7 @@ function IncidentDetail() {
           <div key={item.id} className="border-t pt-3">
             <p className="text-xs text-muted-foreground">
               {item.author_email}
-              {item.created_at && ` ú ${new Date(item.created_at).toLocaleString()}`}
+              {item.created_at && ` · ${new Date(item.created_at).toLocaleString()}`}
             </p>
             <p className="mt-1 whitespace-pre-wrap text-sm">{item.content}</p>
           </div>
@@ -426,7 +439,7 @@ function IncidentDetail() {
             {item.detail && <p className="text-sm">{item.detail}</p>}
             <p className="text-xs text-muted-foreground">
               {item.actor_email}
-              {item.created_at && ` ú ${new Date(item.created_at).toLocaleString()}`}
+              {item.created_at && ` · ${new Date(item.created_at).toLocaleString()}`}
             </p>
           </div>
         ))}

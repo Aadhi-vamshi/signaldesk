@@ -332,6 +332,18 @@ export const IncidentCreateSchema = {
             ],
             title: 'Affected Services'
         },
+        due_date: {
+            anyOf: [
+                {
+                    type: 'string',
+                    format: 'date'
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Due Date'
+        },
         assignee_id: {
             anyOf: [
                 {
@@ -389,6 +401,18 @@ export const IncidentDetailPublicSchema = {
                 }
             ],
             title: 'Affected Services'
+        },
+        due_date: {
+            anyOf: [
+                {
+                    type: 'string',
+                    format: 'date'
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Due Date'
         },
         investigation_notes: {
             anyOf: [
@@ -548,6 +572,18 @@ export const IncidentPublicSchema = {
                 }
             ],
             title: 'Affected Services'
+        },
+        due_date: {
+            anyOf: [
+                {
+                    type: 'string',
+                    format: 'date'
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Due Date'
         },
         investigation_notes: {
             anyOf: [
@@ -722,6 +758,18 @@ export const IncidentUpdateSchema = {
                 }
             ],
             title: 'Affected Services'
+        },
+        due_date: {
+            anyOf: [
+                {
+                    type: 'string',
+                    format: 'date'
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Due Date'
         },
         investigation_notes: {
             anyOf: [

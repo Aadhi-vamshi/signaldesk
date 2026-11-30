@@ -32,7 +32,7 @@ from app.models import (
 router = APIRouter(prefix="/incidents", tags=["incidents"])
 
 # Fields the reporter (or a superuser) may edit directly.
-DETAIL_FIELDS = {"title", "description", "severity", "affected_services"}
+DETAIL_FIELDS = {"title", "description", "severity", "affected_services", "due_date"}
 # Fields the reporter, superuser, or assigned engineer may update.
 WORKFLOW_FIELDS = {"status", "investigation_notes", "resolution_notes", "assignee_id"}
 

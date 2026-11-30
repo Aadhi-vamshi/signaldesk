@@ -57,6 +57,36 @@ def test_create_incident_with_severity_and_services(
     assert content["assignee_email"] == assignee.email
 
 
+def test_create_and_update_incident_due_date(
+    client: TestClient, superuser_token_headers: dict[str, str]
+) -> None:
+    response = client.post(
+        f"{settings.API_V1_STR}/incidents/",
+        headers=superuser_token_headers,
+        json={"title": "Release deadline", "due_date": "2027-01-15"},
+    )
+    assert response.status_code == 200
+    content = response.json()
+    incident_id = content["id"]
+    assert content["due_date"] == "2027-01-15"
+
+    response = client.put(
+        f"{settings.API_V1_STR}/incidents/{incident_id}",
+        headers=superuser_token_headers,
+        json={"due_date": "2027-02-20"},
+    )
+    assert response.status_code == 200
+    assert response.json()["due_date"] == "2027-02-20"
+
+    response = client.put(
+        f"{settings.API_V1_STR}/incidents/{incident_id}",
+        headers=superuser_token_headers,
+        json={"due_date": None},
+    )
+    assert response.status_code == 200
+    assert response.json()["due_date"] is None
+
+
 def test_create_incident_invalid_severity(
     client: TestClient, superuser_token_headers: dict[str, str]
 ) -> None:
