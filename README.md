@@ -4,7 +4,11 @@
 
 SignalDesk is a full-stack platform for reporting, investigating, resolving, and reviewing engineering incidents. It combines a FastAPI + PostgreSQL backend with a React + TypeScript frontend, an incident-focused dashboard, a due-date calendar, role-aware workflows, and a Docker-based local environment.
 
-Repository: <https://github.com/Aadhi-vamshi/signaldesk>
+Repository: https://github.com/Aadhi-vamshi/signaldesk
+
+Live Demo: https://signaldesk-frontend-production.up.railway.app
+
+GitHub Actions: https://github.com/Aadhi-vamshi/signaldesk/actions/runs/46630984508
 
 [![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)](https://react.dev/)
@@ -366,7 +370,7 @@ docker ps --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"
 | Swagger UI | <http://localhost:8000/docs> | Interactive API docs |
 | ReDoc | <http://localhost:8000/redoc> | Alternative API docs |
 | Health check | <http://localhost:8000/api/v1/utils/health-check/> | Backend health |
-| Adminer | <http://localhost:8080> | Database administration |
+| Adminer | <http://localhost:8081> | Database administration |
 | Traefik dashboard | <http://localhost:8090> | Local routing dashboard |
 | MailCatcher | <http://localhost:1080> | Captured development email |
 | PostgreSQL | `localhost:5432` | Database |
@@ -866,7 +870,7 @@ cd frontend
 npx playwright test
 ```
 
-The existing suite was written around the legacy issue UI. Treat it as a compatibility/regression suite and update selectors before relying on it for incident UI coverage.
+The Playwright suite covers the current Incident-based application, including authentication and incident workflows. The latest reported verification passed all 69 tests locally with --fail-on-flaky-tests. GitHub Actions verification: https://github.com/Aadhi-vamshi/signaldesk/actions/runs/46630984508.
 
 ### Destructive test script warning
 
