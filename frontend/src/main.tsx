@@ -14,7 +14,9 @@ import "./index.css"
 import { getActiveToken, handleInvalidActiveAccount } from "./lib/accounts"
 import { routeTree } from "./routeTree.gen"
 
-OpenAPI.BASE = import.meta.env.VITE_API_URL
+OpenAPI.BASE =
+  import.meta.env.VITE_API_URL ||
+  (import.meta.env.DEV ? "http://localhost:8000" : "")
 OpenAPI.TOKEN = async () => {
   return getActiveToken()
 }
